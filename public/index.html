@@ -49,6 +49,7 @@ body.touch #hp{bottom:auto;top:12px;left:62px;font-size:22px}body.touch #ammo{bo
 body.touch #top{top:6px;font-size:17px;padding:4px 12px}body.touch #bar{bottom:30px}body.touch #msg{font-size:22px}
 #rot{display:none;position:fixed;inset:0;z-index:9;background:#0f1318;align-items:center;justify-content:center;font-size:22px;text-align:center;padding:20px}
 @media (orientation:portrait){body.touch #rot{display:flex}}
+#mpn{display:block!important;color:#f5a524;opacity:1;margin:0}#mpn:empty{display:none!important}.panel{justify-content:safe center}
 </style></head><body>
 <div id="menu" class="panel">
 <h1>CS MINI</h1><p class="sub">3D · Обезвреживание бомбы 5×5</p>
@@ -296,6 +297,7 @@ ren.render(scene,cam)}
 requestAnimationFrame(loop);
 
 const mp={on:0,ws:null,id:null,room:'',rem:{},k:0,d:0,acc:0};
+addEventListener('error',e=>{$('mpn').textContent='Ошибка: '+e.message});
 const mpNum=v=>Number.isFinite(+v)?+v:0;
 const mpSend=o=>{if(mp.ws&&mp.ws.readyState===1)mp.ws.send(JSON.stringify(o))};
 function mpShot(k){if(mp.on)mpSend({t:'shot',k})}
@@ -316,7 +318,7 @@ else if(m.t==='kill'){if(m.by===mp.id)say('Убийство',1.5);else if(m.to==
 function mpBegin(){ranked=false;goal=99;score={CT:0,T:0};buildMap(0);rd=1;site=0;['menu','loadout','pause','end'].forEach(x=>$(x).classList.add('hidden'));$('hud').classList.remove('hidden');
 reset();bots.forEach(b=>scene.remove(b.mesh));bots=[];ents=[P];rtime=1e9;mp.on=1;mp.k=mp.d=0;mp.rem={};mpSpawn();say('Онлайн · все против всех',3);
 if(isTouch){$('touch').classList.remove('hidden');try{document.documentElement.requestFullscreen()}catch(e){}}else lock()}
-function mpStart(){const n=$('mpn');n.textContent='Подключаюсь…';mpStop();
+function mpStart(){const n=$('mpn');n.textContent='Подключаюсь…';n.scrollIntoView({block:'nearest'});mpStop();
 store.name=($('pn').value||'').trim().slice(0,14);save();
 const room=($('rc').value||'main').trim().toLowerCase().replace(/[^a-z0-9а-яё_-]/g,'').slice(0,16)||'main';let why='';
 let ws;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){n.textContent='Не удалось подключиться';return}
